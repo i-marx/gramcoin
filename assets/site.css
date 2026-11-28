@@ -43,6 +43,10 @@ em.gold{font-style:italic;background:linear-gradient(100deg,var(--gold-hi),var(-
 .brand svg{width:30px;height:30px;flex:none;transition:transform .9s var(--ease)}
 .brand:hover svg{transform:rotate(60deg)}
 .brand i{font-style:normal}
+.coin{width:28px;height:28px;flex:none;border-radius:50%}
+.coinname{display:inline-flex;align-items:center;gap:10px;font:600 17px/1 var(--sans);color:var(--ink)}
+.coinname i{font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.1em;color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:5px 6px 4px}
+.mock .bal>.num{display:flex!important;align-items:center;gap:14px}.mock .bal>.num .coin{width:40px;height:40px}
 .nav{margin-left:auto;display:flex;align-items:center;gap:4px}
 .nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--body);text-decoration:none;font:500 14.5px/1 var(--sans);white-space:nowrap;transition:color .2s}
 .nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:11px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
@@ -74,6 +78,12 @@ em.gold{font-style:italic;background:linear-gradient(100deg,var(--gold-hi),var(-
 .hero canvas.gl{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(38% 52% at 74% 46%,rgba(61,139,255,.17),transparent 72%),radial-gradient(120% 90% at 18% 30%,rgba(6,10,19,.92) 0%,rgba(6,10,19,.55) 45%,transparent 75%),linear-gradient(180deg,transparent 70%,var(--bg) 100%)}
 .hero .wrap.main{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,72px);align-items:center;flex:1;padding-bottom:40px}
+.subject{display:inline-flex;align-items:center;gap:13px;margin:0;padding:8px 20px 8px 8px;border:1px solid var(--line2);border-radius:999px;background:rgba(15,23,40,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 12px 30px -18px #000,inset 0 1px 0 rgba(255,255,255,.06)}
+.subject .coin{width:46px;height:46px}
+.subject b{font:700 21px/1 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.subject i{font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.1em;color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:5px 6px 4px}
+.subject em{font:500 11.5px/1 var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi);padding-left:14px;border-left:1px solid var(--line2)}
+@media (max-width:380px){.subject em{display:none}}
 .hero h1{font-size:clamp(50px,7.4vw,112px);line-height:.92;letter-spacing:-.025em;margin-top:26px}
 .hero .lead{margin-top:28px;font-size:clamp(17px,1.5vw,20px);line-height:1.55;max-width:33em;color:var(--body)}
 .hero .acts{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
