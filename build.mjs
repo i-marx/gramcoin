@@ -63,12 +63,12 @@ const h = {
 </div>`; },
 };
 
-const MARK = `<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9.2 8.6a3.8 3.8 0 1 1 7.6 0" fill="none" stroke="#a9ccff" stroke-width="1.8" stroke-linecap="round"/><path d="M6.6 9.8h12.8l2.4 12.4H4.2z" fill="#3d8bff"/></svg>`;
+const MARK = fs.readFileSync(new URL('./src/mark.svg', import.meta.url), 'utf8').trim();
 const isCur = (cur, p) => cur.startsWith(p);
 const header = cur => `
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/" aria-label="Gram Coin, home">Gram Coin</a>
+  <a class="brand" href="/" aria-label="Gram Coin, home">${MARK}<span>Gram<i> Coin</i></span></a>
   <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
   <nav class="nav" id="nav" aria-label="Main">${NAV.map(([p, t]) => `<a href="${p}"${isCur(cur, p) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="btn sm" href="/convert/">Convert Gram</a></nav>
 </div></header>`;
