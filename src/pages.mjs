@@ -124,10 +124,11 @@ export function pages(h) {
       <div class="dk-chips" role="group" aria-label="Quick amounts">${[10, 50, 150, 500].map(v => `<button type="button" data-v="${v}" aria-pressed="${v === 10}">€${v}</button>`).join('')}</div>
       <span class="lbl">Buy on</span>
       <div class="dk-list" role="radiogroup" aria-label="Platform">
-        ${[PLATS[2], PLATS[0], PLATS[1], PLATS[3]].map((x, i) => `<label class="dk-opt"><input type="radio" name="dk-p" value="${i}"${i === 0 ? ' checked' : ''} data-name="${x.name}" data-url="${x.url}"${x.ref ? ' data-ref' : ''}><span class="t"><b>${x.name}</b><small>${x.short.replace(/<\/?b>/g, '')}</small></span>${x.ref ? '<span class="reftag">Referral link</span>' : '<span></span>'}<span class="dot"></span></label>`).join('\n        ')}
+        ${[PLATS[2], PLATS[0], PLATS[1], PLATS[3]].map((x, i) => `<label class="dk-opt"><input type="radio" name="dk-p" value="${i}"${i === 0 ? ' checked' : ''} data-name="${x.name}" data-url="${x.url}"${x.ref ? ' data-ref' : ''}><span class="t"><b>${x.name}</b><small>${x.short.replace(/<\/?b>/g, '')}</small></span><span class="dot"></span></label>`).join('\n        ')}
       </div>
       <a class="btn dk-go" data-dock-go href="${PLATS[2].url}" rel="sponsored nofollow noopener"><span>Continue on <span data-dock-name>${PLATS[2].name}</span></span>${A}</a>
-      <p class="dk-fine">You buy on the platform, not on this site. This site takes no payments. The amount is an estimate at the market average, so the platform's own price and fees apply.<span data-dock-ref> The OKX link is a referral link: ${OKX_NOTE.charAt(0).toLowerCase() + OKX_NOTE.slice(1)}</span></p>
+      <p class="dk-fine">You buy on the platform, not on this site. This site takes no payments. The amount is an estimate at the market average, so the platform's own price and fees apply.</p>
+      <p class="dk-fine dk-ref" data-dock-ref><span class="reftag">Referral link</span>If you sign up to OKX through this button, the person who runs this site may get a reward from OKX. It costs you nothing extra.</p>
     </div>
   </div>
 </div></section>
