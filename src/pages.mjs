@@ -393,11 +393,11 @@ ${faqHtml(walFaq)}
   });
 
   /* ---------- Where to buy ---------- */
-  const plat = (name, where, entity, date, label, url, cta) => `<div class="card"><span class="q">${where}</span><h3>${name}</h3><p>${entity}. Authorised ${date}.</p><p>${label}</p><a class="link" href="${url}" rel="noopener"><span>${cta}</span>${h.arrow}</a></div>`;
+  const plat = (name, where, entity, date, label, url, cta, ref) => `<div class="card"><span class="q">${where}</span><h3>${name}</h3><p>${entity}. Authorised ${date}.</p><p>${label}</p><a class="link" href="${url}" rel="${ref ? 'sponsored nofollow noopener' : 'noopener'}"><span>${cta}</span>${h.arrow}</a>${ref ? `<p class="refnote"><b>Referral link</b>${ref}</p>` : ''}</div>`;
   const buyFaq = [
     ['Why do some platforms still say Toncoin?', 'Gram and Toncoin are the same coin. It was renamed on 15 June 2026 and some platforms have not changed their label. TON on those platforms is Gram.'],
     ['Is Binance on this list?', 'No. Binance does not appear in the EU register of authorised crypto firms, so this page does not list it.'],
-    ['Does this site earn from these links?', 'Not today. None of the links on this page is a referral link. If that changes, every such link will be labelled.'],
+    ['Does this site earn from these links?', 'From one of them. The OKX link is a referral link: if you sign up through it, the person who runs this site may get a reward from OKX. It is labelled on the card. The other three are plain links, and the order stays alphabetical.'],
   ];
   out.push({
     path: '/where-to-buy/', slug: 'where-to-buy', kind: 'article',
@@ -405,13 +405,13 @@ ${faqHtml(walFaq)}
     desc: 'Four platforms authorised under the EU MiCA rules where Gram (GRAM, formerly Toncoin) can be bought, how each one labels it, and how to check a licence yourself.',
     crumb: 'Where to buy', h1: 'Where can I buy Gram in the EU?', faq: buyFaq,
     body: `
-<p class="answer">Gram is sold by regulated exchanges and apps, under its new name or its old one, Toncoin. The four below are <strong>authorised under the EU's MiCA rules</strong>, are cleared to serve Lithuania and the rest of the EEA, and list the coin. They are in alphabetical order. None of the links is a referral link.</p>
+<p class="answer">Gram is sold by regulated exchanges and apps, under its new name or its old one, Toncoin. The four below are <strong>authorised under the EU's MiCA rules</strong>, are cleared to serve Lithuania and the rest of the EEA, and list the coin. They are in alphabetical order. One link, the OKX one, is a referral link and is labelled as such.</p>
 
 <h2>Four licensed platforms</h2>
 <div class="two">
   ${plat('Crypto.com', 'Malta · MFSA', 'Foris DAX MT Limited', '27 January 2025', 'Listed as <strong>Gram (GRAM)</strong> in the app and on the exchange since 26 June 2026.', 'https://crypto.com/price/gram', 'See Gram on Crypto.com')}
   ${plat('Kraken', 'Ireland · Central Bank of Ireland', 'Payward Europe Solutions Limited', '25 June 2025', 'Still labelled <strong>Toncoin (TON)</strong>. It is the same coin.', 'https://www.kraken.com/prices/toncoin', 'See it on Kraken')}
-  ${plat('OKX', 'Malta · MFSA', 'OKX Europe Limited', '27 January 2025', 'Listed as <strong>Gram (GRAM)</strong>. Its EU page offers euro deposits by SEPA.', 'https://www.okx.com/en-eu/price/gram-gram', 'See Gram on OKX')}
+  ${plat('OKX', 'Malta · MFSA', 'OKX Europe Limited', '27 January 2025', 'Listed as <strong>Gram (GRAM)</strong>. Its EU page offers euro deposits by SEPA.', 'https://my.okx.com/en-eu/join/X677FUZO', 'Open an OKX account', 'If you sign up through it, the person who runs this site may get a reward from OKX. It costs you nothing extra.')}
   ${plat('Revolut', 'Cyprus · CySEC', 'Revolut Digital Assets (Europe) Ltd', '20 October 2025', 'Still labelled <strong>Toncoin (TON)</strong> in the app. It is the same coin.', 'https://www.revolut.com/en-LT/crypto/price/ton/', 'See it on Revolut')}
 </div>
 <p>The licence details come from the EU regulator's own register, checked on 28 November 2026. What each platform offers can differ by country and can change, so the app or site will show what is available to your account.</p>
@@ -515,8 +515,8 @@ ${rateNote()}
 <p class="answer">gramcoin.io is an independent, <strong>unofficial</strong> guide to Gram. It is not run by, endorsed by or connected to Telegram, the TON Foundation or any exchange. It is also not connected to GRM, the token whose website used to be at gramcoin.org.</p>
 
 <h2>How it earns</h2>
-<p>Today it earns nothing. There are no ads and no paid links on the site.</p>
-<p>Later, some pages may carry referral links to platforms that are licensed to serve customers where you live. If that happens, every such link will be labelled as a referral link and this page will list them.</p>
+<p>The site has no ads. It has one referral link: the OKX link on the <a href="/where-to-buy/">Where to buy</a> page. If you sign up through it, the person who runs this site may get a reward from OKX. It costs you nothing extra, and it is labelled where it appears.</p>
+<p>More referral links may be added later, only to platforms that are licensed to serve customers where you live. Each one will be labelled as a referral link and listed here.</p>
 
 <h2>Rules the site keeps</h2>
 <ul>
