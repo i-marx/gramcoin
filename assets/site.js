@@ -61,6 +61,7 @@
       el.title = state.live ? 'Live price' : 'The live price has not loaded. Showing the last saved price.';
     });
     each('[data-converter]', calc);
+    each('[data-dock]', dockCalc);
     try { document.dispatchEvent(new Event('gram:rates')); } catch (e) { /* old browsers */ }
   }
 
@@ -77,7 +78,46 @@
       : gram(amt) + ' is about <strong>' + money(amt * rate, cur) + '</strong>';
   }
 
+  // Buy dock: an estimate plus a hand-off link. No payment happens on this site.
+  function dockCalc(d) {
+    var amt = parseFloat(String(d.querySelector('[data-dock-amt]').value).replace(',', '.'));
+    var cur = d.querySelector('[data-dock-cur]').value, rate = state.rates[cur];
+    d.querySelector('[data-dock-out]').textContent = rate && amt > 0 ? gram(amt / rate) : '0 GRAM';
+    Array.prototype.forEach.call(d.querySelectorAll('[data-v]'), function (b) {
+      var v = parseFloat(b.getAttribute('data-v'));
+      b.textContent = money(v, cur, 0);
+      b.setAttribute('aria-pressed', v === amt ? 'true' : 'false');
+    });
+  }
+  function dockPick(d) {
+    var r = d.querySelector('input[name="dk-p"]:checked'), go = d.querySelector('[data-dock-go]');
+    if (!r) return;
+    var ref = r.hasAttribute('data-ref');
+    go.setAttribute('href', r.getAttribute('data-url'));
+    go.setAttribute('rel', ref ? 'sponsored nofollow noopener' : 'noopener');
+    d.querySelector('[data-dock-name]').textContent = r.getAttribute('data-name');
+    d.querySelector('[data-dock-ref]').hidden = !ref;
+  }
+  function dockBind(d) {
+    if (d.__bound) return;
+    d.__bound = true;
+    var amt = d.querySelector('[data-dock-amt]');
+    amt.addEventListener('input', function () {
+      var v = amt.value.replace(/[^0-9.,]/g, '');
+      if (v !== amt.value) amt.value = v;
+      dockCalc(d);
+    });
+    d.querySelector('[data-dock-cur]').addEventListener('change', function () { dockCalc(d); });
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-v]');
+      if (b) { amt.value = b.getAttribute('data-v'); dockCalc(d); }
+    });
+    d.addEventListener('change', function (e) { if (e.target.name === 'dk-p') dockPick(d); });
+    dockPick(d);
+  }
+
   function bind() {
+    each('[data-dock]', dockBind);
     each('[data-converter]', function (box) {
       if (box.__bound) return;
       box.__bound = true;

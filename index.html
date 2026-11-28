@@ -75,29 +75,43 @@
   </div></div>
 </section>
 
-<section class="sec buy" id="buy"><div class="wrap">
-  <p class="kicker">Get Gram</p>
-  <h2>Buy Gram on a <em class="gold">licensed platform.</em></h2>
-  <p class="sub">Right now <strong>€10 buys about <span class="num" data-c2g="10" data-cur="eur">11.0652 GRAM</span></strong>. Four platforms authorised under the EU's MiCA rules sell it, and you can start small.</p>
-  <a class="plat feat" href="https://my.okx.com/en-eu/join/X677FUZO" rel="sponsored nofollow noopener">
-    <div>
-      <span class="q">Malta · MFSA</span>
-      <h3>OKX</h3>
-      <ul class="ticks"><li>Shows the coin as <b>Gram (GRAM)</b></li><li>Euro deposits by SEPA bank transfer</li><li>Authorised under the EU's MiCA rules since 27 January 2025</li></ul>
-    </div>
-    <div class="side"><span class="reftag">Featured · Referral link</span><span class="btn">Open an OKX account<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
-  </a>
-  <div class="plats">
-    <a class="plat" href="https://crypto.com/price/gram" rel="noopener"><span class="q">Malta · MFSA</span><h3>Crypto.com</h3><p>Listed as <b>Gram (GRAM)</b></p><span class="go">Open Crypto.com<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-    <a class="plat" href="https://www.kraken.com/prices/toncoin" rel="noopener"><span class="q">Ireland · Central Bank of Ireland</span><h3>Kraken</h3><p>Labelled <b>Toncoin (TON)</b>, the same coin</p><span class="go">Open Kraken<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-    <a class="plat" href="https://www.revolut.com/en-LT/crypto/price/ton/" rel="noopener"><span class="q">Cyprus · CySEC</span><h3>Revolut</h3><p>Labelled <b>Toncoin (TON)</b>, the same coin</p><span class="go">Open Revolut<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+<section class="sec buy" id="buy"><div class="wrap buygrid">
+  <div class="bh">
+    <p class="kicker">Get Gram</p>
+    <h2>Buy Gram on a <em class="gold">licensed platform.</em></h2>
+    <p class="sub">Type an amount, pick a platform and carry on there. Four platforms authorised under the EU's MiCA rules sell it, and you can start small.</p>
   </div>
-  <ol class="steps3">
-    <li><b>1</b><span>Open an account on one of them</span></li>
-    <li><b>2</b><span>Verify your ID, as every licensed platform asks</span></li>
-    <li><b>3</b><span>Add euros and buy Gram, or Toncoin where the old label is used</span></li>
-  </ol>
-  <p class="buynote">This is where, not whether. Gram's price can fall as well as rise. OKX is shown first because its link is a referral link: if you sign up through it, the person who runs this site may get a reward from OKX. It costs you nothing extra. <a href="/where-to-buy/">Compare all four in alphabetical order and check a licence yourself</a>.</p>
+  <div class="bf">
+    <ol class="steps3 v">
+      <li><b>1</b><span>Open an account on the platform you picked</span></li>
+      <li><b>2</b><span>Verify your ID, as every licensed platform asks</span></li>
+      <li><b>3</b><span>Add money and buy Gram, or Toncoin where the old label is used</span></li>
+    </ol>
+    <p class="buynote">This is where, not whether. Gram's price can fall as well as rise. <a href="/where-to-buy/">Compare all four in alphabetical order and check a licence yourself</a>.</p>
+  </div>
+  <div class="bd">
+    <div class="dock" data-dock>
+      <div class="dk-hd"><span class="coinname"><img class="coin" src="/assets/gram.svg" alt="Gram logo" width="28" height="28">Buy Gram<i>GRAM</i></span><span class="stampish">Via EU-licensed platforms</span></div>
+      <div class="dk-amt">
+        <label class="lbl" for="dk-a">You pay</label>
+        <div class="dk-row">
+          <input id="dk-a" class="num" type="text" inputmode="decimal" autocomplete="off" maxlength="9" value="10" data-dock-amt>
+          <select data-dock-cur aria-label="Currency"><option value="eur" selected>EUR</option><option value="usd">USD</option><option value="gbp">GBP</option><option value="pln">PLN</option></select>
+        </div>
+        <p class="dk-out" aria-live="polite">You get about <strong class="num" data-dock-out>11.0652 GRAM</strong></p>
+      </div>
+      <div class="dk-chips" role="group" aria-label="Quick amounts"><button type="button" data-v="10" aria-pressed="true">€10</button><button type="button" data-v="50" aria-pressed="false">€50</button><button type="button" data-v="150" aria-pressed="false">€150</button><button type="button" data-v="500" aria-pressed="false">€500</button></div>
+      <span class="lbl">Buy on</span>
+      <div class="dk-list" role="radiogroup" aria-label="Platform">
+        <label class="dk-opt"><input type="radio" name="dk-p" value="0" checked data-name="OKX" data-url="https://my.okx.com/en-eu/join/X677FUZO" data-ref><span class="t"><b>OKX</b><small>Listed as Gram (GRAM), SEPA euro deposits</small></span><span class="reftag">Referral link</span><span class="dot"></span></label>
+        <label class="dk-opt"><input type="radio" name="dk-p" value="1" data-name="Crypto.com" data-url="https://crypto.com/price/gram"><span class="t"><b>Crypto.com</b><small>Listed as Gram (GRAM)</small></span><span></span><span class="dot"></span></label>
+        <label class="dk-opt"><input type="radio" name="dk-p" value="2" data-name="Kraken" data-url="https://www.kraken.com/prices/toncoin"><span class="t"><b>Kraken</b><small>Labelled Toncoin (TON), the same coin</small></span><span></span><span class="dot"></span></label>
+        <label class="dk-opt"><input type="radio" name="dk-p" value="3" data-name="Revolut" data-url="https://www.revolut.com/en-LT/crypto/price/ton/"><span class="t"><b>Revolut</b><small>Labelled Toncoin (TON), the same coin</small></span><span></span><span class="dot"></span></label>
+      </div>
+      <a class="btn dk-go" data-dock-go href="https://my.okx.com/en-eu/join/X677FUZO" rel="sponsored nofollow noopener"><span>Continue on <span data-dock-name>OKX</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <p class="dk-fine">You buy on the platform, not on this site. This site takes no payments. The amount is an estimate at the market average, so the platform's own price and fees apply.<span data-dock-ref> The OKX link is a referral link: if you sign up through it, the person who runs this site may get a reward from OKX. It costs you nothing extra.</span></p>
+    </div>
+  </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
