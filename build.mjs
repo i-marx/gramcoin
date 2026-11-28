@@ -146,6 +146,7 @@ const head = (pg, css) => `<meta charset="utf-8">
 <meta name="theme-color" content="#060a13">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
+<meta name='impact-site-verification' value='8d4abac4-34d0-4a22-8e4d-4a7a82c4ca03'>
 <link rel="preload" href="/assets/fonts/InstrumentSerif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/InstrumentSans-400_700-normal.woff2" as="font" type="font/woff2" crossorigin>
 ${css}`;
