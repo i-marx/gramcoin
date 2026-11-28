@@ -177,7 +177,8 @@ ${jsonld(pg)}
 <body>
 ${header(cur)}
 <main id="main">${mainHtml(pg)}</main>
-${footer}
+${footer}${cur.startsWith('/where-to-buy/') ? '' : `
+<a class="buybar" href="${cur === '/' ? '#buy' : '/where-to-buy/'}" data-buybar hidden><span class="p"><i>1 Gram</i>${h.price('eur')}</span><span class="btn sm">Buy Gram${ARROW}</span></a>`}
 <script src="/assets/site.js" defer></script>
 </body>
 </html>

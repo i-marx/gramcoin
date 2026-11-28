@@ -282,7 +282,29 @@
     });
   }
 
+  function buybar() {
+    var bar = document.querySelector('[data-buybar]');
+    if (!bar || !('IntersectionObserver' in window)) return;
+    bar.hidden = false;
+    var hide = {}, past = false;
+    function draw() {
+      var blocked = false, k;
+      for (k in hide) if (hide[k]) blocked = true;
+      bar.classList.toggle('on', past && !blocked);
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { hide[e.target.getAttribute('data-bb')] = e.isIntersecting; });
+      draw();
+    }, { threshold: 0.05 });
+    ['#buy', '.foot', '.top[data-open]'].forEach(function (s, i) {
+      var el = document.querySelector(s);
+      if (el) { el.setAttribute('data-bb', 'b' + i); io.observe(el); }
+    });
+    function onScroll() { var p = window.scrollY > 420; if (p !== past) { past = p; draw(); } }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  }
+
   if (window.GRAM) window.GRAM.fx = fx;
-  function start() { chrome(); fx(); }
+  function start() { chrome(); fx(); buybar(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -61,6 +61,14 @@ export function pages(h) {
     { name: 'OKX', where: 'Malta · MFSA', entity: 'OKX Europe Limited', date: '27 January 2025', label: 'Listed as <strong>Gram (GRAM)</strong>. Its EU page offers euro deposits by SEPA.', short: 'Listed as <b>Gram (GRAM)</b>, euro deposits by SEPA', url: 'https://my.okx.com/en-eu/join/X677FUZO', cta: 'Open an OKX account', go: 'Open an OKX account', ref: OKX_NOTE },
     { name: 'Revolut', where: 'Cyprus · CySEC', entity: 'Revolut Digital Assets (Europe) Ltd', date: '20 October 2025', label: 'Still labelled <strong>Toncoin (TON)</strong> in the app. It is the same coin.', short: 'Labelled <b>Toncoin (TON)</b>, the same coin', url: 'https://www.revolut.com/en-LT/crypto/price/ton/', cta: 'See it on Revolut', go: 'Open Revolut' },
   ];
+  const feat = x => `<a class="plat feat" href="${x.url}" rel="sponsored nofollow noopener">
+    <div>
+      <span class="q">${x.where}</span>
+      <h3>${x.name}</h3>
+      <ul class="ticks"><li>Shows the coin as <b>Gram (GRAM)</b></li><li>Euro deposits by SEPA bank transfer</li><li>Authorised under the EU's MiCA rules since ${x.date}</li></ul>
+    </div>
+    <div class="side"><span class="reftag">Featured · Referral link</span><span class="btn">${x.go}${A}</span></div>
+  </a>`;
   const tile = x => `<a class="plat" href="${x.url}" rel="${x.ref ? 'sponsored nofollow noopener' : 'noopener'}"><span class="q">${x.where}</span><h3>${x.name}</h3><p>${x.short}</p>${x.ref ? '<span class="reftag">Referral link</span>' : ''}<span class="go">${x.go}${A}</span></a>`;
   out.push({
     path: '/', slug: 'home', kind: 'home',
@@ -91,11 +99,17 @@ export function pages(h) {
 <section class="sec buy" id="buy"><div class="wrap">
   <p class="kicker">Get Gram</p>
   <h2>Buy Gram on a <em class="gold">licensed platform.</em></h2>
-  <p class="sub">Four platforms authorised under the EU's MiCA rules sell it. Two of them still label it Toncoin (TON). It is the same coin.</p>
+  <p class="sub">Right now <strong>€10 buys about ${h.c2g(10, 'eur')}</strong>. Four platforms authorised under the EU's MiCA rules sell it, and you can start small.</p>
+  ${feat(PLATS[2])}
   <div class="plats">
-    ${PLATS.map(tile).join('\n    ')}
+    ${PLATS.filter(x => !x.ref).map(tile).join('\n    ')}
   </div>
-  <p class="buynote">This is where, not whether. Gram's price can fall as well as rise. The OKX link is a referral link: ${OKX_NOTE.charAt(0).toLowerCase() + OKX_NOTE.slice(1)} <a href="/where-to-buy/">Compare the four and check a licence yourself</a>.</p>
+  <ol class="steps3">
+    <li><b>1</b><span>Open an account on one of them</span></li>
+    <li><b>2</b><span>Verify your ID, as every licensed platform asks</span></li>
+    <li><b>3</b><span>Add euros and buy Gram, or Toncoin where the old label is used</span></li>
+  </ol>
+  <p class="buynote">This is where, not whether. Gram's price can fall as well as rise. OKX is shown first because its link is a referral link: ${OKX_NOTE.charAt(0).toLowerCase() + OKX_NOTE.slice(1)} <a href="/where-to-buy/">Compare all four in alphabetical order and check a licence yourself</a>.</p>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -530,7 +544,7 @@ ${rateNote()}
 <p class="answer">gramcoin.io is an independent, <strong>unofficial</strong> guide to Gram. It is not run by, endorsed by or connected to Telegram, the TON Foundation or any exchange. It is also not connected to GRM, the token whose website used to be at gramcoin.org.</p>
 
 <h2>How it earns</h2>
-<p>The site has no ads. It has one referral link: the OKX link, which appears on the home page and on the <a href="/where-to-buy/">Where to buy</a> page. If you sign up through it, the person who runs this site may get a reward from OKX. It costs you nothing extra, and it is labelled where it appears.</p>
+<p>The site has no ads. It has one referral link: the OKX link, which appears on the home page and on the <a href="/where-to-buy/">Where to buy</a> page. If you sign up through it, the person who runs this site may get a reward from OKX. It costs you nothing extra, and it is labelled where it appears. On the home page OKX is shown first and larger for that reason. On the Where to buy page the order is alphabetical.</p>
 <p>More referral links may be added later, only to platforms that are licensed to serve customers where you live. Each one will be labelled as a referral link and listed here.</p>
 
 <h2>Rules the site keeps</h2>
