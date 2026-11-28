@@ -262,6 +262,8 @@ td.num,th.num{text-align:right}td.num{color:var(--gold-hi)}
 .card .q{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .card h3{font:400 28px/1.05 var(--serif);margin-top:12px}
 .card p{margin-top:10px;font-size:16px;line-height:1.55;color:var(--body)}
+.card .link{margin-top:10px}
+.card p+p{margin-top:6px}
 .sources{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .sources h2{font:500 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0;padding:0;border:0}
 .sources ul{margin-top:8px}.sources li{padding:8px 0 8px 28px;border:0}.sources ul>li::before{top:19px;left:4px}
