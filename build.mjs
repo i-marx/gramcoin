@@ -59,6 +59,7 @@ const h = {
   </div>
   <div class="scale"><canvas data-scale="${cur}" aria-hidden="true"></canvas></div><div class="needle" aria-hidden="true"></div>
   ${h.converter(cur, id)}
+  <a class="btn ghost buybtn" href="${id === 'home' ? '#buy' : '/where-to-buy/'}">Buy Gram${ARROW}</a>
   <p class="credit">Price data by <a href="https://www.coingecko.com/en/coins/toncoin" rel="noopener">CoinGecko</a>. A market average, not an offer.</p>
 </div>`; },
 };
@@ -69,13 +70,13 @@ const header = cur => `
 <header class="top"><div class="wrap">
   <a class="brand" href="/" aria-label="Gram Coin, home"><span>Gram Coin</span></a>
   <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
-  <nav class="nav" id="nav" aria-label="Main">${NAV.map(([p, t]) => `<a href="${p}"${isCur(cur, p) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="btn sm" href="/convert/">Convert Gram</a></nav>
+  <nav class="nav" id="nav" aria-label="Main">${NAV.map(([p, t]) => `<a href="${p}"${isCur(cur, p) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="btn sm" href="/where-to-buy/">Buy Gram</a></nav>
 </div></header>`;
 const footer = `
 <footer class="foot"><div class="wrap">
   <div class="close">
     <h2>Whether and when is your call. <em class="gold">What and how is ours.</em></h2>
-    <a class="btn" href="/convert/">Convert Gram${ARROW}</a>
+    <a class="btn" href="/where-to-buy/">Where to buy Gram${ARROW}</a>
   </div>
   <div class="cols">
     <div><p>A plain guide to Gram: the live price, a converter and the checks that keep you away from fakes.</p>
