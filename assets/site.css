@@ -39,10 +39,7 @@ em.gold{font-style:italic;background:linear-gradient(100deg,var(--gold-hi),var(-
 /* nav */
 .top{position:fixed;inset:0 0 auto 0;z-index:40;height:var(--nav);background:rgba(6,10,19,.78);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line)}
 .top .wrap{height:100%;display:flex;align-items:center;gap:18px}
-.brand{display:inline-flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font:700 21px/1 var(--sans);letter-spacing:-.035em;min-height:44px}
-.brand svg{width:30px;height:30px;flex:none;transition:transform .9s var(--ease)}
-.brand:hover svg{transform:rotate(60deg)}
-.brand i{font-style:normal}
+.brand{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;font:700 21px/1 var(--sans);letter-spacing:-.035em;min-height:44px}
 .coin{width:28px;height:28px;flex:none;border-radius:50%}
 .coinname{display:inline-flex;align-items:center;gap:10px;font:600 17px/1 var(--sans);color:var(--ink)}
 .coinname i{font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.1em;color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:5px 6px 4px}
