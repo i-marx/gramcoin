@@ -58,7 +58,7 @@ export function pages(h) {
   const PLATS = [
     { name: 'Crypto.com', where: 'Malta · MFSA', entity: 'Foris DAX MT Limited', date: '27 January 2025', label: 'Listed as <strong>Gram (GRAM)</strong> in the app and on the exchange since 26 June 2026.', short: 'Listed as <b>Gram (GRAM)</b>', url: 'https://crypto.com/price/gram', cta: 'See Gram on Crypto.com', go: 'Open Crypto.com' },
     { name: 'Kraken', where: 'Ireland · Central Bank of Ireland', entity: 'Payward Europe Solutions Limited', date: '25 June 2025', label: 'Still labelled <strong>Toncoin (TON)</strong>. It is the same coin.', short: 'Labelled <b>Toncoin (TON)</b>, the same coin', url: 'https://www.kraken.com/prices/toncoin', cta: 'See it on Kraken', go: 'Open Kraken' },
-    { name: 'OKX', where: 'Malta · MFSA', entity: 'OKX Europe Limited', date: '27 January 2025', label: 'Listed as <strong>Gram (GRAM)</strong>. Its EU page offers euro deposits by SEPA.', short: 'Listed as <b>Gram (GRAM)</b>, euro deposits by SEPA', url: 'https://my.okx.com/en-eu/join/X677FUZO', cta: 'Open an OKX account', go: 'Open an OKX account', ref: OKX_NOTE },
+    { name: 'OKX', where: 'Malta · MFSA', entity: 'OKX Europe Limited', date: '27 January 2025', label: 'Listed as <strong>Gram (GRAM)</strong>. Its EU page offers euro deposits by SEPA.', short: 'Listed as <b>Gram (GRAM)</b>, SEPA euro deposits', url: 'https://my.okx.com/en-eu/join/X677FUZO', cta: 'Open an OKX account', go: 'Open an OKX account', ref: OKX_NOTE },
     { name: 'Revolut', where: 'Cyprus · CySEC', entity: 'Revolut Digital Assets (Europe) Ltd', date: '20 October 2025', label: 'Still labelled <strong>Toncoin (TON)</strong> in the app. It is the same coin.', short: 'Labelled <b>Toncoin (TON)</b>, the same coin', url: 'https://www.revolut.com/en-LT/crypto/price/ton/', cta: 'See it on Revolut', go: 'Open Revolut' },
   ];
   const feat = x => `<a class="plat feat" href="${x.url}" rel="sponsored nofollow noopener">
@@ -96,20 +96,40 @@ export function pages(h) {
   </div></div>
 </section>
 
-<section class="sec buy" id="buy"><div class="wrap">
-  <p class="kicker">Get Gram</p>
-  <h2>Buy Gram on a <em class="gold">licensed platform.</em></h2>
-  <p class="sub">Right now <strong>€10 buys about ${h.c2g(10, 'eur')}</strong>. Four platforms authorised under the EU's MiCA rules sell it, and you can start small.</p>
-  ${feat(PLATS[2])}
-  <div class="plats">
-    ${PLATS.filter(x => !x.ref).map(tile).join('\n    ')}
+<section class="sec buy" id="buy"><div class="wrap buygrid">
+  <div class="bh">
+    <p class="kicker">Get Gram</p>
+    <h2>Buy Gram on a <em class="gold">licensed platform.</em></h2>
+    <p class="sub">Type an amount, pick a platform and carry on there. Four platforms authorised under the EU's MiCA rules sell it, and you can start small.</p>
   </div>
-  <ol class="steps3">
-    <li><b>1</b><span>Open an account on one of them</span></li>
-    <li><b>2</b><span>Verify your ID, as every licensed platform asks</span></li>
-    <li><b>3</b><span>Add euros and buy Gram, or Toncoin where the old label is used</span></li>
-  </ol>
-  <p class="buynote">This is where, not whether. Gram's price can fall as well as rise. OKX is shown first because its link is a referral link: ${OKX_NOTE.charAt(0).toLowerCase() + OKX_NOTE.slice(1)} <a href="/where-to-buy/">Compare all four in alphabetical order and check a licence yourself</a>.</p>
+  <div class="bf">
+    <ol class="steps3 v">
+      <li><b>1</b><span>Open an account on the platform you picked</span></li>
+      <li><b>2</b><span>Verify your ID, as every licensed platform asks</span></li>
+      <li><b>3</b><span>Add money and buy Gram, or Toncoin where the old label is used</span></li>
+    </ol>
+    <p class="buynote">This is where, not whether. Gram's price can fall as well as rise. <a href="/where-to-buy/">Compare all four in alphabetical order and check a licence yourself</a>.</p>
+  </div>
+  <div class="bd">
+    <div class="dock" data-dock>
+      <div class="dk-hd"><span class="coinname">${h.coin}Buy Gram<i>GRAM</i></span><span class="stampish">Via EU-licensed platforms</span></div>
+      <div class="dk-amt">
+        <label class="lbl" for="dk-a">You pay</label>
+        <div class="dk-row">
+          <input id="dk-a" class="num" type="text" inputmode="decimal" autocomplete="off" maxlength="9" value="10" data-dock-amt>
+          <select data-dock-cur aria-label="Currency"><option value="eur" selected>EUR</option><option value="usd">USD</option><option value="gbp">GBP</option><option value="pln">PLN</option></select>
+        </div>
+        <p class="dk-out" aria-live="polite">You get about <strong class="num" data-dock-out>${h.c2g(10, 'eur').replace(/<[^>]+>/g, '')}</strong></p>
+      </div>
+      <div class="dk-chips" role="group" aria-label="Quick amounts">${[10, 50, 150, 500].map(v => `<button type="button" data-v="${v}" aria-pressed="${v === 10}">€${v}</button>`).join('')}</div>
+      <span class="lbl">Buy on</span>
+      <div class="dk-list" role="radiogroup" aria-label="Platform">
+        ${[PLATS[2], PLATS[0], PLATS[1], PLATS[3]].map((x, i) => `<label class="dk-opt"><input type="radio" name="dk-p" value="${i}"${i === 0 ? ' checked' : ''} data-name="${x.name}" data-url="${x.url}"${x.ref ? ' data-ref' : ''}><span class="t"><b>${x.name}</b><small>${x.short.replace(/<\/?b>/g, '')}</small></span>${x.ref ? '<span class="reftag">Referral link</span>' : '<span></span>'}<span class="dot"></span></label>`).join('\n        ')}
+      </div>
+      <a class="btn dk-go" data-dock-go href="${PLATS[2].url}" rel="sponsored nofollow noopener"><span>Continue on <span data-dock-name>${PLATS[2].name}</span></span>${A}</a>
+      <p class="dk-fine">You buy on the platform, not on this site. This site takes no payments. The amount is an estimate at the market average, so the platform's own price and fees apply.<span data-dock-ref> The OKX link is a referral link: ${OKX_NOTE.charAt(0).toLowerCase() + OKX_NOTE.slice(1)}</span></p>
+    </div>
+  </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -544,7 +564,7 @@ ${rateNote()}
 <p class="answer">gramcoin.io is an independent, <strong>unofficial</strong> guide to Gram. It is not run by, endorsed by or connected to Telegram, the TON Foundation or any exchange. It is also not connected to GRM, the token whose website used to be at gramcoin.org.</p>
 
 <h2>How it earns</h2>
-<p>The site has no ads. It has one referral link: the OKX link, which appears on the home page and on the <a href="/where-to-buy/">Where to buy</a> page. If you sign up through it, the person who runs this site may get a reward from OKX. It costs you nothing extra, and it is labelled where it appears. On the home page OKX is shown first and larger for that reason. On the Where to buy page the order is alphabetical.</p>
+<p>The site has no ads. It has one referral link: the OKX link, which appears on the home page and on the <a href="/where-to-buy/">Where to buy</a> page. If you sign up through it, the person who runs this site may get a reward from OKX. It costs you nothing extra, and it is labelled where it appears. On the home page OKX is listed first and selected by default for that reason. On the Where to buy page the order is alphabetical.</p>
 <p>More referral links may be added later, only to platforms that are licensed to serve customers where you live. Each one will be labelled as a referral link and listed here.</p>
 
 <h2>Rules the site keeps</h2>
