@@ -22,6 +22,7 @@ export const NAV = [
   ['/toncoin-to-gram-rename/', 'The rename'],
   ['/real-or-fake/', 'Real or fake'],
   ['/telegram-wallet/', 'Wallet'],
+  ['/where-to-buy/', 'Where to buy'],
 ];
 
 const S = {
@@ -154,6 +155,7 @@ export function pages(h) {
   <p class="kicker">Converter</p>
   <h2>One Gram in twelve currencies.</h2>
   <div class="board">${CURRENCIES.map(x => `<a class="rate" href="/convert/gram-to-${x.c}/"><span class="c">${x.c.toUpperCase()}<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></span>${h.price(x.c)}<small>${cap(x.name)}</small></a>`).join('')}</div>
+  <a class="link" href="/where-to-buy/" style="margin-top:28px"><span>Where to buy Gram in the EU</span>${A}</a>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -390,6 +392,67 @@ ${faqHtml(walFaq)}
     sources: [S.tos, S.tondocs, S.weego, S.coingape, S.cmc],
   });
 
+  /* ---------- Where to buy ---------- */
+  const plat = (name, where, entity, date, label, url, cta) => `<div class="card"><span class="q">${where}</span><h3>${name}</h3><p>${entity}. Authorised ${date}.</p><p>${label}</p><a class="link" href="${url}" rel="noopener"><span>${cta}</span>${h.arrow}</a></div>`;
+  const buyFaq = [
+    ['Why do some platforms still say Toncoin?', 'Gram and Toncoin are the same coin. It was renamed on 15 June 2026 and some platforms have not changed their label. TON on those platforms is Gram.'],
+    ['Is Binance on this list?', 'No. Binance does not appear in the EU register of authorised crypto firms, so this page does not list it.'],
+    ['Does this site earn from these links?', 'Not today. None of the links on this page is a referral link. If that changes, every such link will be labelled.'],
+  ];
+  out.push({
+    path: '/where-to-buy/', slug: 'where-to-buy', kind: 'article',
+    title: 'Where to buy Gram in the EU: licensed platforms that list it',
+    desc: 'Four platforms authorised under the EU MiCA rules where Gram (GRAM, formerly Toncoin) can be bought, how each one labels it, and how to check a licence yourself.',
+    crumb: 'Where to buy', h1: 'Where can I buy Gram in the EU?', faq: buyFaq,
+    body: `
+<p class="answer">Gram is sold by regulated exchanges and apps, under its new name or its old one, Toncoin. The four below are <strong>authorised under the EU's MiCA rules</strong>, are cleared to serve Lithuania and the rest of the EEA, and list the coin. They are in alphabetical order. None of the links is a referral link.</p>
+
+<h2>Four licensed platforms</h2>
+<div class="two">
+  ${plat('Crypto.com', 'Malta · MFSA', 'Foris DAX MT Limited', '27 January 2025', 'Listed as <strong>Gram (GRAM)</strong> in the app and on the exchange since 26 June 2026.', 'https://crypto.com/price/gram', 'See Gram on Crypto.com')}
+  ${plat('Kraken', 'Ireland · Central Bank of Ireland', 'Payward Europe Solutions Limited', '25 June 2025', 'Still labelled <strong>Toncoin (TON)</strong>. It is the same coin.', 'https://www.kraken.com/prices/toncoin', 'See it on Kraken')}
+  ${plat('OKX', 'Malta · MFSA', 'OKX Europe Limited', '27 January 2025', 'Listed as <strong>Gram (GRAM)</strong>. Its EU page offers euro deposits by SEPA.', 'https://www.okx.com/en-eu/price/gram-gram', 'See Gram on OKX')}
+  ${plat('Revolut', 'Cyprus · CySEC', 'Revolut Digital Assets (Europe) Ltd', '20 October 2025', 'Still labelled <strong>Toncoin (TON)</strong> in the app. It is the same coin.', 'https://www.revolut.com/en-LT/crypto/price/ton/', 'See it on Revolut')}
+</div>
+<p>The licence details come from the EU regulator's own register, checked on 28 November 2026. What each platform offers can differ by country and can change, so the app or site will show what is available to your account.</p>
+
+<h2>Before you buy</h2>
+<ol>
+  <li><strong>Make sure it is the right coin.</strong> You want Gram, or Toncoin (TON) where the old label is still used. A different, far cheaper token called GRM used the name GRAM until May 2026. <a href="/real-or-fake/">How to tell them apart</a>.</li>
+  <li><strong>Compare the price.</strong> The market price is about ${h.price('eur')} right now. A platform's price will differ a little, never by much.</li>
+  <li><strong>Look at the total, not the headline.</strong> Fees and the gap between buy and sell prices differ between platforms and between payment methods.</li>
+  <li><strong>Expect an identity check.</strong> Every regulated platform asks for one before you can buy.</li>
+</ol>
+
+<h2>Buying inside Telegram</h2>
+<p>The wallet built into Telegram holds Gram. Whether you can buy it there by card depends on outside payment providers, which decide the payment methods and regions they support. The wallet's terms name no provider and no fees, so this page cannot confirm card purchases for the EU. <a href="/telegram-wallet/">How the wallet works</a>.</p>
+
+<h2>Platforms that are not on this list</h2>
+<ul>
+  <li><strong>Binance</strong> does not appear in the EU register, so it is not listed.</li>
+  <li><strong>Bitpanda</strong> is licensed but does not list the coin.</li>
+  <li><strong>Bitstamp, Bybit EU and Coinbase</strong> are licensed, but this page could not confirm that they sell Gram to retail customers in the EU.</li>
+</ul>
+
+<h2>How to check a licence yourself</h2>
+<p>The EU markets regulator, ESMA, publishes a register of every crypto firm authorised under MiCA. Search it for the firm's legal name, which you will find in the footer of its website. The entry shows the national regulator, the date of authorisation and the countries the firm may serve.</p>
+
+<h2>What this page is not</h2>
+<p>It is not advice and not a recommendation of any platform. It lists where the coin can be bought through licensed firms. Whether and when to buy is your call, and crypto prices can fall as well as rise.</p>
+
+<h2>Common questions</h2>
+${faqHtml(buyFaq)}`,
+    sources: [
+      ['ESMA: MiCA interim register of crypto-asset service providers (file dated 18 November 2026)', 'https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica'],
+      ['OKX: Gram price page for the EU', 'https://www.okx.com/en-eu/price/gram-gram'],
+      ['Crypto.com: EEA notice on the Toncoin to Gram rebrand', 'https://crypto.com/eea/product-news/ton-gram-token-rebranding-eea'],
+      ['Kraken: supported cryptocurrencies and restrictions', 'https://support.kraken.com/articles/360001368823-supported-cryptocurrencies-and-restrictions'],
+      ['Revolut: Toncoin page for Lithuania', 'https://www.revolut.com/en-LT/crypto/price/ton/'],
+      S.tos,
+    ],
+    note: 'Checked on 28 November 2026 from public pages and data feeds. Availability was not tested from inside a Lithuanian account.',
+  });
+
   /* ---------- Convert hub ---------- */
   out.push({
     path: '/convert/', slug: 'convert', kind: 'article',
@@ -405,7 +468,8 @@ ${h.instrument('eur', 'hub')}
   <thead><tr><th>Currency</th><th class="num">1 GRAM</th><th class="num">100 GRAM</th></tr></thead>
   <tbody>${CURRENCIES.map(x => `<tr><td><a href="/convert/gram-to-${x.c}/">${cap(x.name)} (${x.c.toUpperCase()})</a></td><td class="num">${h.price(x.c)}</td><td class="num">${h.g2c(100, x.c)}</td></tr>`).join('')}</tbody>
 </table></div>
-${rateNote()}`,
+${rateNote()}
+<p style="margin-top:22px"><a class="link" href="/where-to-buy/"><span>Where to buy Gram in the EU</span>${h.arrow}</a></p>`,
     sources: [S.gecko],
   });
 
@@ -433,6 +497,7 @@ ${h.instrument(x.c, x.c)}
   <tbody>${x.back.map(a => `<tr><td>${a.toLocaleString('en')} ${U}</td><td class="num">${h.c2g(a, x.c)}</td></tr>`).join('')}</tbody>
 </table></div>
 ${rateNote()}
+<p style="margin-top:22px"><a class="link" href="/where-to-buy/"><span>Where to buy Gram in the EU</span>${h.arrow}</a></p>
 <h2>Make sure it is the right Gram</h2>
 <p>These rates are for native Gram, the coin that was called Toncoin until June 2026. A different token also uses the ticker GRAM and costs far less. <a href="/real-or-fake/">How to tell them apart</a>.</p>
 <p class="small muted" style="margin-top:24px">Other currencies: ${CURRENCIES.filter(y => y.c !== x.c).map(y => `<a href="/convert/gram-to-${y.c}/">${y.c.toUpperCase()}</a>`).join(', ')}.</p>`,

@@ -81,8 +81,8 @@ const footer = `
   <div class="cols">
     <div><p>A plain guide to Gram: the live price, a converter and the checks that keep you away from fakes.</p>
     <p>Price data by <a href="https://www.coingecko.com/en/coins/toncoin" rel="noopener">CoinGecko</a>.</p></div>
-    <div><h3>Guides</h3><ul>${NAV.map(([p, t]) => `<li><a href="${p}">${t}</a></li>`).join('')}</ul></div>
-    <div><h3>Site</h3><ul><li><a href="/">Gram price</a></li><li><a href="/convert/">Converter</a></li><li><a href="/about/">About and disclosure</a></li></ul>
+    <div><h3>Guides</h3><ul>${NAV.slice(0, 4).map(([p, t]) => `<li><a href="${p}">${t}</a></li>`).join('')}</ul></div>
+    <div><h3>Site</h3><ul><li><a href="/">Gram price</a></li><li><a href="/convert/">Converter</a></li><li><a href="/where-to-buy/">Where to buy</a></li><li><a href="/about/">About and disclosure</a></li></ul>
     <p class="fine">Independent site. Not affiliated with Telegram or the TON Foundation. Not financial advice.</p></div>
   </div>
   <div class="wordmark" aria-hidden="true">Gram Coin</div>
@@ -147,6 +147,8 @@ const head = (pg, css) => `<meta charset="utf-8">
 <meta name="theme-color" content="#060a13">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/InstrumentSerif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/InstrumentSans-400_700-normal.woff2" as="font" type="font/woff2" crossorigin>
 ${css}`;
@@ -198,7 +200,7 @@ ${all.map(p => `  <url><loc>${SITE}${p.path}</loc><lastmod>${today}</lastmod></u
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(dist, 'CNAME'), 'gramcoin.io\n');
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');
-fs.writeFileSync(path.join(dist, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26"><rect width="26" height="26" rx="6" fill="#060a13"/><path d="M9.2 8.6a3.8 3.8 0 1 1 7.6 0" fill="none" stroke="#a9ccff" stroke-width="1.8" stroke-linecap="round"/><path d="M6.6 9.8h12.8l2.4 12.4H4.2z" fill="#3d8bff"/></svg>\n`);
+for (const f of ['favicon.svg', 'apple-touch-icon.png', 'favicon-48.png']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(dist, f));
 
 const BADGE_URI = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(ROOT, 'src/gram-badge.svg')).toString('base64');
 /* ---------- single-file preview: every page in one document, routed on the hash ---------- */
