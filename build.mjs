@@ -63,12 +63,11 @@ const h = {
 </div>`; },
 };
 
-const MARK = fs.readFileSync(new URL('./src/mark.svg', import.meta.url), 'utf8').trim();
 const isCur = (cur, p) => cur.startsWith(p);
 const header = cur => `
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/" aria-label="Gram Coin, home">${MARK}<span>Gram<i> Coin</i></span></a>
+  <a class="brand" href="/" aria-label="Gram Coin, home"><span>Gram Coin</span></a>
   <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
   <nav class="nav" id="nav" aria-label="Main">${NAV.map(([p, t]) => `<a href="${p}"${isCur(cur, p) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="btn sm" href="/convert/">Convert Gram</a></nav>
 </div></header>`;
@@ -146,9 +145,7 @@ const head = (pg, css) => `<meta charset="utf-8">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#060a13">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="data:,">
 <link rel="preload" href="/assets/fonts/InstrumentSerif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/InstrumentSans-400_700-normal.woff2" as="font" type="font/woff2" crossorigin>
 ${css}`;
@@ -200,7 +197,6 @@ ${all.map(p => `  <url><loc>${SITE}${p.path}</loc><lastmod>${today}</lastmod></u
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(dist, 'CNAME'), 'gramcoin.io\n');
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');
-for (const f of ['favicon.svg', 'apple-touch-icon.png', 'favicon-48.png']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(dist, f));
 
 const BADGE_URI = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(ROOT, 'src/gram-badge.svg')).toString('base64');
 /* ---------- single-file preview: every page in one document, routed on the hash ---------- */
