@@ -85,7 +85,7 @@ const footer = `
     <div><h3>Site</h3><ul><li><a href="/">Gram price</a></li><li><a href="/convert/">Converter</a></li><li><a href="/where-to-buy/">Where to buy</a></li><li><a href="/about/">About and disclosure</a></li></ul>
     <p class="fine">Independent site. Not affiliated with Telegram or the TON Foundation. Not financial advice.</p></div>
   </div>
-  <div class="wordmark" aria-hidden="true">Gram Coin</div>
+  <div class="wmbox"><div class="wordmark" aria-hidden="true">Gram Coin</div></div>
 </div></footer>`;
 
 const slugify = s => s.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
